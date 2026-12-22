@@ -339,7 +339,7 @@ Your assignment will be evaluated on:
 
 ## Extensions and Bonus Challenges
 
-If you finish the core assignment and want to push further, consider these extensions:
+If you finish the core assignment and want to push further, consider these extensions. Each is worth +1 point, up to +5 in total (the assignment is out of 100).
 
 ### Architecture Modifications
 
