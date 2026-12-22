@@ -1,10 +1,10 @@
 # Assignment 5: Build and Train a GPT Model
 
-> **Accept this assignment:** [GitHub Classroom Link](https://classroom.github.com/a/8Wsa-bUG)
+> **Start here:** [Open the notebook](https://molab.marimo.io/github/ContextLab/llm-course/blob/main/book/content/assignments/gpt.py)
 >
 > **Due:** February 22, 2027 at 11:59 PM EST
 >
-> Click the link above to create your private repository for this assignment. Complete your work in Google Colab, then push your notebook to the repository before the deadline.
+> Click the link above to open the starter notebook in your browser. There is nothing to install.
 
 ---
 
@@ -245,7 +245,7 @@ Your model should have at minimum:
 - Monitor both training and validation loss
 - Implement early stopping or checkpointing based on validation performance
 - Track key metrics: loss, perplexity, tokens/second
-- Should be trainable on Google Colab with GPU (use gradient accumulation if needed for larger effective batch sizes)
+- Should be trainable on a single GPU (use gradient accumulation if needed for larger effective batch sizes)
 
 ### Code Quality
 
@@ -257,7 +257,7 @@ Your model should have at minimum:
 
 ## Deliverables
 
-Submit a **Google Colaboratory notebook** that includes:
+Submit a **marimo notebook** that includes:
 
 ### 1. Implementation (40%)
 
@@ -265,7 +265,7 @@ Submit a **Google Colaboratory notebook** that includes:
 - All transformer components clearly implemented and explained
 - Training pipeline with proper data loading, optimization, and checkpointing
 - Text generation functions with multiple sampling strategies
-- Code should run without errors on a fresh Colab instance
+- Code should run without errors from a fresh start
 
 ### 2. Training Results (20%)
 
@@ -468,39 +468,21 @@ If you finish the core assignment and want to push further, consider these exten
 
 ## Submission
 
-### GitHub Classroom Submission
+### How to Submit
 
-This assignment is submitted via **GitHub Classroom**. Follow these steps:
+1. **Open the starter notebook**: [open it in molab](https://molab.marimo.io/github/ContextLab/llm-course/blob/main/book/content/assignments/gpt.py) and sign in with a Google or GitHub account. Press **Fork** to make your own copy, which molab saves for you.
+2. **Do the work** in that notebook.
+3. **Submit**: sign in with the button at the top of the notebook, then press **Submit** at the bottom. You can submit again until the deadline; your last submission counts.
 
-1. **Accept the assignment**: Click the assignment link provided in Canvas or by your instructor
-   - Repository: [github.com/ContextLab/gpt-llm-course](https://github.com/ContextLab/gpt-llm-course)
-   - This creates your own private repository for the assignment
-
-2. **Clone your repository**: 
-   ```bash
-   git clone https://github.com/ContextLab/gpt-llm-course-YOUR_USERNAME.git
-   ```
-
-3. **Complete your work**: 
-   - Work in Google Colab, Jupyter, or your preferred environment
-   - Save your notebook to the repository
-
-4. **Commit and push your changes**:
-   ```bash
-   git add .
-   git commit -m "Complete GPT assignment"
-   git push
-   ```
-
-5. **Verify submission**: Check that your latest commit appears in your GitHub repository before the deadline
+If the Submit button doesn't work, download the notebook from the notebook menu (a `.py` file) and upload it to this assignment on Canvas before the deadline. [More about submitting](https://context-lab.com/llm-course/assignments/).
 
 **Deadline**: February 22, 2027 at 11:59 PM EST
 
 ### Notebook Requirements
 
-Submit a **single Google Colaboratory notebook** that:
+Submit a **single marimo notebook** that:
 
-1. Runs without errors on a clean Colab instance with GPU runtime
+1. Runs without errors from a fresh start on a machine with a GPU
 2. Automatically downloads/installs any required dependencies
 3. Can load your trained model checkpoint (upload to Google Drive or HuggingFace Hub)
 4. Contains comprehensive markdown cells explaining every step

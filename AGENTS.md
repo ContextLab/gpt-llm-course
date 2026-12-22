@@ -24,7 +24,7 @@ gpt-llm-course/
 ## Conventions
 
 - Notebook opens in Colab via badge at top
-- Students fork via GitHub Classroom, not direct clone
+- Students work in the marimo version, `book/content/assignments/gpt.py` in the course repository, opened in molab. The `.ipynb` here is the older Jupyter version.
 - Requires GPU runtime in Colab for training
 
 ## Anti-Patterns
