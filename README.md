@@ -305,6 +305,8 @@ Submit a **Google Colaboratory notebook** that includes:
 
 ## Evaluation Criteria
 
+Meeting all of the requirements earns a solid "B." Going above and beyond, or going especially deep into one or more parts of the assignment, moves your work into (potential) "A" territory.
+
 The five deliverables set the points. Within each one, your work is weighted 30% correctness, 25% training and results, 25% depth of analysis, 10% code and documentation, and 10% creativity.
 
 Your assignment will be evaluated on:
