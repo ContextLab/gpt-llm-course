@@ -305,33 +305,35 @@ Submit a **Google Colaboratory notebook** that includes:
 
 ## Evaluation Criteria
 
+The five deliverables set the points. Within each one, your work is weighted 30% correctness, 25% training and results, 25% depth of analysis, 10% code and documentation, and 10% creativity.
+
 Your assignment will be evaluated on:
 
-1. **Correctness of Implementation (30%)**
+1. **Correctness of Implementation**
    - Model architecture correctly implements GPT design
    - Attention mechanisms properly use causal masking
    - Training loop correctly computes loss and updates parameters
    - No critical bugs or errors
 
-2. **Quality of Training and Results (25%)**
+2. **Quality of Training and Results**
    - Model successfully trains and converges
    - Reasonable hyperparameter choices
    - Generated text demonstrates learning
    - Proper evaluation on validation set
 
-3. **Depth of Analysis (25%)**
+3. **Depth of Analysis**
    - Thoughtful examination of attention patterns
    - Meaningful visualization and interpretation
    - Insightful comparison with baseline model
    - Understanding of model behavior and limitations
 
-4. **Code Quality and Documentation (10%)**
+4. **Code Quality and Documentation**
    - Clean, well-organized code
    - Comprehensive markdown explanations
    - Clear documentation of design choices
    - Reproducible results
 
-5. **Creativity and Insight (10%)**
+5. **Creativity and Insight**
    - Interesting dataset choice or experiments
    - Novel visualizations or analyses
    - Thoughtful discussion of results
