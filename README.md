@@ -1,10 +1,10 @@
 # Assignment 5: Build and Train a GPT Model
 
-> **Accept this assignment:** [GitHub Classroom Link](https://classroom.github.com/a/8Wsa-bUG)
+> **Getting your repository:** GitHub will email you an invitation to your own private repository ([details below](#getting-your-repository))
 >
 > **Due:** February 22, 2027 at 11:59 PM EST
 >
-> Click the link above to create your private repository for this assignment. Complete your work in Google Colab, then push your notebook to the repository before the deadline.
+> Complete your work in Google Colab, then push your notebook to the repository before the deadline.
 
 ---
 
@@ -472,13 +472,12 @@ If you finish the core assignment and want to push further, consider these exten
 
 ## Submission
 
-### GitHub Classroom Submission
+### Getting Your Repository
 
-This assignment is submitted via **GitHub Classroom**. Follow these steps:
+I'll make a private repository for you for this assignment, and GitHub will email you an invitation. You'll need to accept the invitation before you can see your repository (or push anything to it). If you can't find the email, try checking your spam folder. Invitations run out after a week, so if yours stops working, please let me know and I'll send you another one.
 
-1. **Accept the assignment**: Click the assignment link provided in Canvas or by your instructor
-   - Repository: [github.com/ContextLab/gpt-llm-course](https://github.com/ContextLab/gpt-llm-course)
-   - This creates your own private repository for the assignment
+1. **Accept the invitation**: Use the link in the email from GitHub
+   - Template repository (your private version will be based on this template): [github.com/ContextLab/gpt-llm-course](https://github.com/ContextLab/gpt-llm-course)
 
 2. **Clone your repository**: 
    ```bash

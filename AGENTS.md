@@ -24,7 +24,7 @@ gpt-llm-course/
 ## Conventions
 
 - Notebook opens in Colab via badge at top
-- Students fork via GitHub Classroom, not direct clone
+- Each student gets a private repository made from this template, by invitation
 - Requires GPU runtime in Colab for training
 
 ## Anti-Patterns
