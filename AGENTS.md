@@ -1,33 +1,34 @@
-# Build GPT Assignment Repository
+# Assignment 5: Build and Train a GPT Model
 
-**Parent:** [llm-course](https://github.com/ContextLab/llm-course) (see main AGENTS.md)
+This file is for AI tools (e.g., coding agents) that are helping a student with this repository.
 
-## Overview
+## What this is
 
-Assignment 5 template repository for PSYC 51.17. Students implement and train a small GPT model from scratch.
+This is one student's repository for Assignment 5 of PSYC 51.17 (Models of Language and Communication) at Dartmouth. The student builds a small GPT model, trains it on a dataset that they choose, generates text using four sampling strategies, visualizes what the model learned, and compares it with a pre-trained model. `README.md` has the full instructions. Read it before you change anything, and follow it if it ever disagrees with this file.
 
-## Structure
+## Files
 
-```
-gpt-llm-course/
-├── Assignment5_GPT.ipynb  # Template notebook (has Colab badge)
-├── LICENSE                # License file
-└── AGENTS.md              # This file
-```
+- `Assignment5_GPT.ipynb`: the notebook to fill in, and the only file that gets graded. Keep its name, and don't add a second notebook.
+- `README.md`: the assignment instructions
+- `.gitignore`: skips checkpoint files, which are too large for GitHub
 
-## Key Files
+## Running the notebook
 
-| File | Purpose |
-|------|---------|
-| `Assignment5_GPT.ipynb` | Student-facing notebook with Colab badge |
+- It needs to run from top to bottom without errors on a fresh Google Colab instance with a GPU. It can also be run in Jupyter, on a computer with a GPU.
+- It should install its own packages and download its own data.
+- Save the notebook with its outputs. The model won't be re-trained for grading, so the training results need to be visible in the saved notebook.
 
-## Conventions
+## Requirements that are easy to miss
 
-- Notebook opens in Colab via badge at top
-- Each student gets a private repository made from this template, by invitation
-- Requires GPU runtime in Colab for training
+- The model's code goes in the notebook itself, not in a separate `.py` file or a cloned repository. The model's sizes (vocabulary, embedding dimension, heads, layers, and context length) are arguments to the model's class.
+- The final model needs at least 4 layers, 4 heads, a hidden dimension of 256, and a context window of 128 tokens. Its vocabulary should typically be 10K-50K tokens, so character-level tokenizers are only for debugging.
+- Don't commit checkpoints. If the notebook loads one, it needs a public link.
+- Every figure needs a caption and an interpretation. Save figures as ordinary pictures in the notebook (e.g., using matplotlib). Interactive figures (e.g., from plotly) won't show up unless a static copy is saved in the notebook too.
 
-## Anti-Patterns
+## Working with the student
 
-- Don't commit solution code to this repo (template only)
-- Don't include pre-trained weights (students train from scratch)
+- Students can use AI to write code for this assignment, but they need to understand all of the code they submit. Explain what you wrote and why, and check that it makes sense to them.
+- Students need to do their own analysis and write their own explanations. You can help them understand their results, but don't write those parts of the notebook for them.
+- Students need to say what they did versus what AI did, in the "AI disclaimer" section at the end of the notebook. Remind them to fill it in, and to include the work that you did.
+- Cite any code that you adapt from other sources (e.g., nanoGPT).
+- Don't make up results. Every number in the notebook should come from code that was actually run.
