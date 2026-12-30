@@ -57,7 +57,7 @@ Attention(Q, K, V) = softmax(QK^T / sqrt(d_k))V
 ### The GPT Family
 
 - **GPT** (Radford et al., 2018): Showed that pre-training followed by fine-tuning works well for NLP
-- **GPT-2** (Radford et al., 2019): Showed that a larger model with more data can do many tasks zero-shot
+- **GPT-2** (Radford et al., 2019): Showed that a larger model with more data can do many tasks zero-shot (i.e., without being shown any examples)
 - **GPT-3** (Brown et al., 2020): Scaled up to 175B parameters, and could learn new tasks from a few examples
 - **GPT-4** and beyond: Continued scaling, with changes to the architecture and training
 
@@ -156,10 +156,10 @@ Generate samples with each method, and analyze their quality, diversity, and coh
 - Make the comparison as fair as you can (similar size, and a similar data domain if possible)
 
 **b) Quantitative Comparison**
-- Compare the two models' perplexity on the same held-out test set
+- Compare the two models' perplexity on the same held-out test set. (Perplexity is e raised to the average cross-entropy loss per token. Lower is better.)
 - Compare generation quality using metrics like:
   - Perplexity
-  - Self-BLEU (for diversity)
+  - Self-BLEU (how much your generated samples overlap with each other; lower scores mean more diversity)
   - Human evaluation (optional, but recommended)
 
 One thing to watch out for: if your model and the pre-trained model use different tokenizers, you can't compare their perplexities directly. A perplexity "per token" means something different when the tokens aren't the same. You could use the same tokenizer for both models (that's one reason the template uses GPT-2's), or you could convert both scores to something shared (e.g., the average loss per character).
@@ -193,9 +193,9 @@ Implement everything yourself using PyTorch or JAX. You'll control (and learn ab
 
 Andrej Karpathy's [nanoGPT](https://github.com/karpathy/nanoGPT) is a small, readable GPT implementation. If you start from it, make sure that you understand every line. Then modify and extend it for your needs, and add your analyses and visualizations. Please also say in your notebook which parts came from nanoGPT.
 
-### Option 3: Using HuggingFace Transformers
+### Option 3: Using Hugging Face Transformers
 
-Use HuggingFace's data loading and training utilities, but implement your own attention mechanism or transformer block. You'll get results faster this way, and you can spend more of your time on experiments and analysis, but you'll get less practice with the implementation.
+Use Hugging Face's data loading and training utilities, but implement your own attention mechanism or transformer block. You'll get results faster this way, and you can spend more of your time on experiments and analysis, but you'll get less practice with the implementation.
 
 ### Where Your Model's Code Should Go
 
@@ -224,7 +224,7 @@ The template uses GPT-2's tokenizer, which has a vocabulary of about 50K tokens.
 
 ### Checkpoints
 
-If your notebook trains your model from start to finish, you don't need to turn in a checkpoint. If training takes too long for that, you can train your model separately and load the checkpoint in your notebook. In that case your notebook still needs to include all of your training code, the training results, and an explanation of how you trained the model. The checkpoint also needs a public link (e.g., on the HuggingFace Hub, or on Google Drive with sharing set to "Anyone with the link"), because I can't open files that are private to you.
+If your notebook trains your model from start to finish, you don't need to turn in a checkpoint. If training takes too long for that, you can train your model separately and load the checkpoint in your notebook. In that case your notebook still needs to include all of your training code, the training results, and an explanation of how you trained the model. The checkpoint also needs a public link (e.g., on the Hugging Face Hub, or on Google Drive with sharing set to "Anyone with the link"), because I can't open files that are private to you.
 
 Please don't push checkpoints to your repository. GitHub refuses files that are over 100 MB, and one large file can block your whole submission. The `.gitignore` file in your repository skips the most common kinds of checkpoint files (e.g., `.pt` and `.safetensors`) and anything in a folder called `checkpoints`.
 
@@ -386,7 +386,7 @@ Each of these extensions is worth +1 point if you get it working and explain it,
   - [YouTube Video](https://www.youtube.com/watch?v=kCc8FmEb1nY)
   - Builds a small GPT step by step
 
-- **HuggingFace Course: Transformer Models**
+- **Hugging Face Course: Transformer Models**
   - [Course Link](https://huggingface.co/learn/nlp-course/chapter1/1)
   - Covers transformers and what you can do with them
 
@@ -400,7 +400,7 @@ Each of these extensions is worth +1 point if you get it working and explain it,
   - [GitHub](https://github.com/karpathy/minGPT)
   - Another small GPT implementation, with good documentation
 
-- **HuggingFace Transformers**
+- **Hugging Face Transformers**
   - [Documentation](https://huggingface.co/docs/transformers/index)
   - [GPT-2 Model Documentation](https://huggingface.co/docs/transformers/model_doc/gpt2)
 
@@ -433,7 +433,7 @@ Each of these extensions is worth +1 point if you get it working and explain it,
 ### Tools and Libraries
 
 - **PyTorch**: [pytorch.org](https://pytorch.org/)
-- **HuggingFace Transformers**: [huggingface.co/transformers](https://huggingface.co/transformers)
+- **Hugging Face Transformers**: [huggingface.co/transformers](https://huggingface.co/transformers)
 - **Tokenizers**: [huggingface.co/docs/tokenizers](https://huggingface.co/docs/tokenizers)
 - **Weights & Biases**: For experiment tracking [wandb.ai](https://wandb.ai/)
 - **BERTViz**: For visualizing attention [github.com/jessevig/bertviz](https://github.com/jessevig/bertviz)
