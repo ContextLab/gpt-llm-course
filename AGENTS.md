@@ -27,7 +27,7 @@ This is one student's repository for Assignment 5 of PSYC 51.17 (Models of Langu
 
 ## Working with the student
 
-- The student will present this assignment to the class: they run the "Live demo" section, explain a part of the assignment on a whiteboard without notes or AI, and answer questions. They won't know which part ahead of time, so help them understand all of it.
+- The student will present this assignment to the class: they run the "Live demo" section, walk through a part of their own code (the idea, how the code carries it out, what they tested, and how to see that it works) without notes or AI, and answer questions. They won't know which part ahead of time, so help them understand all of it.
 - Students can use AI to write code for this assignment, but they need to understand all of the code they submit. Explain what you wrote and why, and check that it makes sense to them.
 - Students need to do their own analysis and write their own explanations. You can help them understand their results, but don't write those parts of the notebook for them.
 - Students need to say what they did versus what AI did, in the "AI disclaimer" section at the end of the notebook. Remind them to fill it in, and to include the work that you did.
