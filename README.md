@@ -379,7 +379,7 @@ You're encouraged to use ChatGPT, Claude, or Copilot to:
 You must:
 - Understand all of the code you submit, no matter who (or what) wrote it
 - Cite any code that you adapt from other sources
-- Do your own analysis and write your own explanations
+- Write your own explanations, analyses, and reflections, in your own words and without using AI
 - Train your own model
 - Tell me what AI did, in your [AI disclaimer](#ai-disclaimer-statement)
 
