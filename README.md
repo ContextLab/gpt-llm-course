@@ -14,7 +14,7 @@ What does it take to get a computer to write a sentence it has never seen before
 
 GPT models are "decoder-only" transformers: they read some text, guess the next token, add their guess to the end of the text, and then do it all over again. Building one yourself means working out the details of self-attention, positional encodings, and layer normalization, and also dealing with the (sometimes finicky) process of training.
 
-I designed this to be about a week of work, and you'll have two weeks to do it (February 8 to February 22). That assumes you're using AI tools (e.g., ChatGPT, Claude, or GitHub Copilot) to help you write and debug your code. Training takes a while, and things often go wrong the first time, so please don't leave it for the last few days!
+I designed this to be about a week of work, and you'll have two weeks to do it (February 8 to February 22). That assumes you're using AI tools (e.g., Claude, ChatGPT, or Gemini) to help you write and debug your code. Training takes a while, and things often go wrong the first time, so please don't leave it for the last few days!
 
 ## Learning Objectives
 
@@ -33,11 +33,21 @@ By the end of this assignment, you will be able to:
 
 The original transformer (Vaswani et al., 2017) had an encoder and a decoder. GPT (Radford et al., 2018) only uses the decoder, and it leaves out the cross-attention layers that would connect the two. These are the pieces that you'll be working with:
 
-- **Self-attention** lets each token draw on information from the tokens before it. It's computed as `Attention(Q, K, V) = softmax(QK^T / sqrt(d_k))V`. **Multi-head** attention runs several of these in parallel, so that each head can learn a different kind of relationship between tokens.
-- **Causal masking** hides the future. BERT's attention goes in both directions, but when GPT predicts token *i* it can only use the tokens at positions *j < i*. This is what makes the model autoregressive.
+- **Self-attention** lets each token draw on information from itself and from the tokens before it. It's computed as `Attention(Q, K, V) = softmax(QK^T / sqrt(d_k))V`. **Multi-head** attention runs several of these in parallel, so that each head can learn a different kind of relationship between tokens.
+- **Causal masking** hides the future. BERT's attention goes in both directions, but when GPT predicts token *i* it can only use the tokens at positions *j < i*. (In your mask, each token *can* attend to itself: the output at position *i* is used to predict token *i + 1*.) This is what makes the model autoregressive.
 - **Position encodings** are needed because attention, by itself, doesn't know what order the tokens are in.
 - **Feed-forward networks** come after attention, and process each position separately.
 - **Layer normalization and residual connections** keep training stable, and help gradients make their way through a deep network.
+
+---
+
+## Try It First
+
+Before you write any code, spend 20 minutes or so with these demos. They run in your browser:
+
+- **[Inside a transformer](https://context-lab.com/llm-course/demos/transformer/)** follows a sentence through GPT-2, one step at a time. (It downloads 133 MB the first time.) Run "Monday, Tuesday, Wednesday," and look at step 7. Then go to step 8, switch off attention, and watch "Thursday" disappear. Now try the same thing with "She lives in the United". Why does that one still work?
+- **[Attention, up close](https://context-lab.com/llm-course/demos/attention/)** works through attention using numbers that are small enough to check by hand. In part 1, pick "robots" and untick "Hide later words". Where does its attention go? Hiding those words is what the causal mask that you'll be building does.
+- **[GPT playground](https://context-lab.com/llm-course/demos/gpt-playground/)** shows what each sampling strategy does. In activity 1 (no download needed), set top-p to 0.90 and compare "Monday, Tuesday, Wednesday," with "the robots will bring". How many tokens are left each time? Then try top-k. In activity 3, look at what happens to greedy decoding.
 
 ---
 
@@ -67,18 +77,20 @@ Pick something that interests you, and that's a sensible size for the model you'
 
 ### Model Specifications
 
-Your model should have at minimum:
-- **4-12 transformer layers** (start small, and scale up if you have the resources)
-- **4-8 attention heads**
-- **Hidden dimension of 256-768** (depending on your computational resources)
-- **Vocabulary size** appropriate for your tokenizer (typically 10K-50K)
-- **Context window** of at least 128 tokens (256-512 preferred)
+Your model needs at least:
+
+- **4 transformer layers** (4-12 is a good range; start small, and scale up if you have the resources)
+- **4 attention heads** (4-8 is a good range)
+- **A hidden dimension of 256** (256-768 is a good range, depending on your computational resources). It needs to divide evenly by your number of heads.
+- **A context window of 128 tokens** (256-512 is better)
+
+Your vocabulary size depends on your tokenizer (it's typically 10K-50K tokens).
 
 The template uses GPT-2's tokenizer, which has a vocabulary of about 50K tokens. It also includes a character-level tokenizer that you can switch to while you're debugging (it makes the model much smaller and faster). A character-level vocabulary is well below the minimum, though, so please switch back for the model that you turn in.
 
 ### Your Training Pipeline
 
-For your data, implement tokenization (you can use a pre-built tokenizer like GPT-2's BPE, which is what the template does). Then create data loaders with proper batching, and handle variable-length sequences appropriately.
+For your data, implement tokenization (you can use a pre-built tokenizer like GPT-2's BPE, which is what the template does). Then create batches of training examples. The template cuts equal-length pieces out of one long text. If your dataset is made of separate documents (e.g., stories or abstracts), you could join them with GPT-2's `<|endoftext|>` token in between, or pad them (and leave the padding out of your loss).
 
 Your training loop should:
 
@@ -98,14 +110,14 @@ Implement these four sampling strategies:
 - **Greedy decoding**: always pick the most likely next token
 - **Temperature sampling**: sample from the probability distribution with an adjustable temperature (higher = more random)
 - **Top-k sampling**: sample from only the k most likely tokens
-- **Nucleus (top-p) sampling**: sample from the smallest set of tokens whose cumulative probability exceeds p
+- **Nucleus (top-p) sampling**: sample from the smallest set of most likely tokens whose probabilities add up to at least p
 
 ### Choosing a Starting Point
 
 There are three ways to approach this. Whichever one you choose, show me that you understand how your model works. Calling library functions without explaining what they do isn't enough.
 
 - **Option 1: From scratch (recommended).** Implement everything yourself using PyTorch or JAX. You'll learn the most this way, but it also takes the most time.
-- **Option 2: Using nanoGPT as a starting point.** [nanoGPT](https://github.com/karpathy/nanoGPT) is a small, readable GPT implementation. If you start from it, make sure that you understand every line. Then modify and extend it, add your analyses and visualizations, and say in your notebook which parts came from nanoGPT.
+- **Option 2: Using nanoGPT as a starting point.** [nanoGPT](https://github.com/karpathy/nanoGPT) is a small, readable GPT implementation. (Its author doesn't update it anymore, but it's still a good one to learn from.) Its attention layer uses a fast built-in function that doesn't give you the attention weights, so you'll need to change that for Part 4. If you start from it, make sure that you understand every line. Then modify and extend it, add your analyses and visualizations, and say in your notebook which parts came from nanoGPT.
 - **Option 3: Using Hugging Face Transformers.** Use Hugging Face's data loading and training utilities, but implement your own attention mechanism or transformer block. You'll have more time for experiments and analysis, but you'll get less practice with the implementation.
 
 ### Where Your Model's Code Should Go
@@ -122,7 +134,7 @@ For all three options, please put your model's code in the notebook itself. (In 
 
 ## Part 2: Training Results (20 points)
 
-Train for enough steps to see your loss fall and then level off (how many depends on your dataset and model size). The loss and perplexity that you report should come from held-out text (i.e., text that your model never got to see during training).
+Train until your *validation* loss stops improving (how many steps that takes depends on your dataset and model size). On a small dataset, your training loss will keep falling after that point, and your validation loss may start to go back up. That's overfitting, so keep the checkpoint with the lowest validation loss. The loss and perplexity that you report should come from held-out text (i.e., text that your model never got to see during training).
 
 Tell me what you chose for each of your hyperparameters, and why: your model's size (number of layers, hidden dimension, and number of heads), batch size, sequence length, learning rate and schedule, dropout rates, and training steps or epochs.
 
@@ -130,9 +142,11 @@ Then try an experiment (e.g., pick two different settings and compare them). Wha
 
 ### Training a Bigger Model (Optional)
 
-You can do this whole assignment on Colab, and that's what I'd recommend starting with. If you'd like to train a bigger model than Colab can handle, you can also use clustrix and your Hugging Face seat, like you did in [Assignment 3](https://contextlab.github.io/llm-course/assignments/assignment-3/#running-it-on-hugging-face). Using it won't change your grade. Install clustrix and log in the same way as before, and then choose a computer with a GPU:
+You can do this whole assignment on Colab, and that's what I'd recommend starting with. If you'd like to train a bigger model than Colab can handle, you can also use clustrix and your Hugging Face seat, like you did in [Assignment 3](https://contextlab.github.io/llm-course/assignments/assignment-3/#running-it-on-hugging-face). Using it won't change your grade. Install clustrix with the first line below (the version that you'd get from `pip install clustrix` is too old). Log in the same way as before, and then choose a computer with a GPU:
 
 ```python
+!pip install -q "clustrix[widget] @ git+https://github.com/ContextLab/clustrix@8b2168b6"
+
 import clustrix
 from clustrix import cluster
 
@@ -158,7 +172,9 @@ weights, losses = job.get_result()
 - **Put everything inside the function.** The other computer starts out empty, so your function needs to do its own imports, and download its own data.
 - **Test it on Colab first**, using a tiny model and a few training steps. Then try a short job before you start a long one.
 - **Return your weights and losses**, like in the example. Then you can save your model and plot your training curves in your notebook.
-- **Keep an eye on your spending.** You can spend up to $2 on this assignment, which is about 5 hours of training. `clustrix.huggingface_spending()` tells you about how much you've used. If you reach your limit, Hugging Face will stop your jobs and won't start new ones.
+- **Keep an eye on your spending.** You can spend up to $2 on this assignment, which is about 5 hours of training. `clustrix.huggingface_spending()` tells you about how much you've used. (It adds up everything from this calendar month, so it might include some of your jobs from Assignment 3.)
+- **If clustrix says that you have several resource groups**, it's because your final project team has its own group now. Copy the ID of your own group from the message (not your team's), and use it in place of `"auto"`.
+- If you reach your limit, Hugging Face will stop your jobs and won't start new ones.
 
 ### Checkpoints
 
@@ -191,7 +207,7 @@ Also, either come up with some prompts that reveal something about your model (w
 ## Part 4: Analysis and Visualization (15 points)
 
 1. **Attention patterns.** Extract and visualize the attention weights from several layers and several heads, using examples that you think are interesting. What patterns do the different heads learn? (For example, do some attend to the previous token, to words of the same type, or to syntactic patterns?) Make sure your figures are easy to read (e.g., I should be able to see which words go with which rows).
-2. **Token embeddings.** Extract the learned token embeddings, and visualize them in 2D or 3D using UMAP or t-SNE. Identify clusters, and analyze which tokens are embedded close together. Does your model learn meaningful semantic relationships?
+2. **Token embeddings.** Extract the learned token embeddings, and visualize them in 2D or 3D using UMAP or t-SNE. Identify clusters, and analyze which tokens are embedded close together. Stick to tokens that show up often in your training text. (Most of GPT-2's 50,257 tokens will never appear in a small dataset, so your model can't learn much about them.) Does your model learn meaningful semantic relationships?
 3. **Something of your own.** Add one figure or question that I didn't ask for.
 4. **Probing tasks (optional).** Design simple probing classifiers to test what linguistic information is encoded in the representations (e.g., POS tagging, syntactic dependencies, or semantic relationships).
 
@@ -206,7 +222,7 @@ Also, either come up with some prompts that reveal something about your model (w
 
 Load a comparable pre-trained model (e.g., GPT-2 small or DistilGPT-2), and make the comparison as fair as you can (similar size, and a similar data domain if possible).
 
-First, compare the numbers. Measure both models' perplexity on the same held-out test set. (Perplexity is e raised to the average cross-entropy loss per token. Lower is better.) Then compare the quality of what they generate, using metrics like perplexity, Self-BLEU (how much your generated samples overlap with each other; lower scores mean more diversity), and human evaluation (optional, but recommended).
+First, compare the numbers. Measure both models' perplexity on the same held-out test set. Use the same context length for both of them, since a model usually does better when it can see more (and GPT-2 can read up to 1,024 tokens at a time). (Perplexity is e raised to the average cross-entropy loss per token. Lower is better.) Then compare the quality of what they generate, using metrics like perplexity, Self-BLEU (how much your generated samples overlap with each other; lower scores mean more diversity), and human evaluation (optional, but recommended).
 
 One thing to watch out for: if your model and the pre-trained model use different tokenizers, you can't compare their perplexities directly. (A perplexity "per token" means something different when the tokens aren't the same.) You could use the same tokenizer for both models (that's one reason the template uses GPT-2's), or you could convert both scores to something shared (e.g., the average loss per character).
 
@@ -315,7 +331,7 @@ Training takes too long to do in class, so the "Live demo" section loads a model
 5. Click **Copy link**. You'll get something like `https://drive.google.com/file/d/1AbCdEfGhIjKlMnOp/view?usp=sharing`. The ID is the part between `/d/` and `/view`. Here, that's `1AbCdEfGhIjKlMnOp`.
 6. In the "Live demo" section of your notebook, paste the ID between the quotation marks: `DEMO_FILE_ID = "1AbCdEfGhIjKlMnOp"`.
 
-If you train your model again later, you'll need to do this again with the new file.
+If you change your model (e.g., its size) and train it again, you'll need to upload the new file. If you're only re-running the same notebook, you can keep the file you already uploaded.
 
 **Then share your notebook:**
 
@@ -394,6 +410,7 @@ Debug with a tiny model (2-4 layers and a small hidden size). It's much easier t
 ### When You're Training
 
 - Overfit a small batch first. If your model can't memorize a tiny amount of data, there's a bug somewhere (and more training won't fix it).
+- Check your loss before you start training. A model that hasn't learned anything should have a loss of about ln(vocabulary size), which is about 10.8 with GPT-2's tokenizer (or 4.2 with the character-level one). If yours starts out much higher, look for a bug. If it drops close to 0 right away, your model is probably seeing the future, so check your causal mask.
 - Keep an eye on your loss. If it turns into NaN or suddenly shoots up, stop and figure out why.
 - Save checkpoints often. Colab can disconnect in the middle of a run, and you don't want to lose hours of training.
 - Write your explanations as you go, while you still remember why you did what you did.
@@ -413,7 +430,7 @@ Debug with a tiny model (2-4 layers and a small hidden size). It's much easier t
 
 ## Using AI
 
-You're encouraged to use ChatGPT, Claude, or Copilot to:
+You're encouraged to use Claude, ChatGPT, Gemini, or any other AI tool (including models that run on your own computer) ([here's how to set one up](https://context-lab.com/llm-course/coding-agents/)) to:
 - Implement components you haven't built before
 - Debug errors
 - Write boilerplate and data processing code
