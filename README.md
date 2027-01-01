@@ -128,6 +128,38 @@ Tell me what you chose for each of your hyperparameters, and why: your model's s
 
 Then try an experiment (e.g., pick two different settings and compare them). What you test is up to you.
 
+### Training a Bigger Model (Optional)
+
+You can do this whole assignment on Colab, and that's what I'd recommend starting with. If you'd like to train a bigger model than Colab can handle, you can also use clustrix and your Hugging Face seat, like you did in [Assignment 3](https://contextlab.github.io/llm-course/assignments/assignment-3/#running-it-on-hugging-face). Using it won't change your grade. Install clustrix and log in the same way as before, and then choose a computer with a GPU:
+
+```python
+import clustrix
+from clustrix import cluster
+
+clustrix.configure(
+    cluster_type="huggingface",
+    hf_namespace="contextlab",
+    hf_resource_group_id="auto",
+    hf_flavor="t4-small",        # about 40 cents per hour
+    hf_allow_gpu_flavors=True,
+    hf_job_timeout="2h",         # stops the job if something goes wrong
+)
+
+@cluster(async_submit=True)
+def train(settings):
+    ...                          # import what you need, build your model, and train it
+    weights = {name: w.cpu() for name, w in model.state_dict().items()}
+    return weights, losses
+
+job = train(settings)
+weights, losses = job.get_result()
+```
+
+- **Put everything inside the function.** The other computer starts out empty, so your function needs to do its own imports, and download its own data.
+- **Test it on Colab first**, using a tiny model and a few training steps. Then try a short job before you start a long one.
+- **Return your weights and losses**, like in the example. Then you can save your model and plot your training curves in your notebook.
+- **Keep an eye on your spending.** You can spend up to $2 on this assignment, which is about 5 hours of training. `clustrix.huggingface_spending()` tells you about how much you've used. If you reach your limit, Hugging Face will stop your jobs and won't start new ones.
+
 ### Checkpoints
 
 If your notebook trains your model from start to finish, you don't need to turn in a checkpoint. If training takes too long for that, you can train your model separately and load the checkpoint in your notebook. In that case your notebook still needs to include all of your training code, the training results, and an explanation of how you trained the model. The checkpoint also needs a public link, because I can't open files that are private to you. You can put it on Google Drive, using [the same steps as for your demo](#sharing-your-demo).
