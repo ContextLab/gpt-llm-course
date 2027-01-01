@@ -205,3 +205,11 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# Model checkpoints and training logs (GitHub refuses files over 100 MB)
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+checkpoints/
+wandb/
