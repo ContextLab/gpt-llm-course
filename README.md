@@ -130,7 +130,7 @@ Then try an experiment (e.g., pick two different settings and compare them). Wha
 
 ### Checkpoints
 
-If your notebook trains your model from start to finish, you don't need to turn in a checkpoint. If training takes too long for that, you can train your model separately and load the checkpoint in your notebook. In that case your notebook still needs to include all of your training code, the training results, and an explanation of how you trained the model. The checkpoint also needs a public link (e.g., on the Hugging Face Hub, or on Google Drive with sharing set to "Anyone with the link"), because I can't open files that are private to you.
+If your notebook trains your model from start to finish, you don't need to turn in a checkpoint. If training takes too long for that, you can train your model separately and load the checkpoint in your notebook. In that case your notebook still needs to include all of your training code, the training results, and an explanation of how you trained the model. The checkpoint also needs a public link, because I can't open files that are private to you. You can put it on Google Drive, using [the same steps as for your demo](#sharing-your-demo).
 
 Please don't push checkpoints to your repository. GitHub refuses files that are over 100 MB, and one large file can block your whole submission. The `.gitignore` file in your repository skips the most common kinds of checkpoint files (e.g., `.pt` and `.safetensors`) and anything in a folder called `checkpoints`.
 
@@ -263,22 +263,33 @@ I won't re-train your model. Instead, I'll judge your training using the results
 You'll present this assignment during the X-hour on **Thursday, February 25 (12:15–1:05)**. You'll have about 10 minutes:
 
 1. **Run your model live** (about 3 minutes, 10 points). Give it a few prompts, and show us what it writes, using the "Live demo" section of your notebook. Please also share a link, so that the whole class can try their own prompts.
-2. **Walk us through part of your code** (about 5 minutes, 25 points). I'll choose the part at random, and you'll find out what it is when it's your turn. Everyone will get a different part. You'll put your notebook on the screen, and tell us what the idea is, how *your* code carries it out, what you tested, and how we can see that it works. You can run your code and draw on the whiteboard, but you won't be able to use notes or AI. Have your full notebook open and already run before class starts (the copy that you share for the demo won't have everything in it).
+2. **Walk us through part of your code** (about 5 minutes, 25 points). I'll choose the part at random, and you'll find out what it is when it's your turn. Everyone will get a different part. You'll put your notebook on the screen, and tell us what the idea is, how *your* code carries it out, what you tested, and how we can see that it works. You can run your code and draw on the whiteboard, but you won't be able to use notes or AI. Have your notebook open and already run before class starts.
 3. **Answer questions** from me and your classmates (about 2 minutes, 15 points).
 
 The best way to prepare is to make sure that you understand how *all* of your notebook works. Try explaining each part out loud, without looking at your code!
 
 ### Sharing Your Demo
 
-Your repository is private, so your classmates can't open it. To make a link that they can use:
+You'll share the same notebook that you turn in, so you don't need to make a separate version. (My grading tools skip the "Live demo" section, so it won't affect your notebook's score.)
 
-1. In Colab, choose **File > Save a copy in Drive**.
-2. In your full notebook, save your trained model to a file (the "Live demo" section has code for this), and put it somewhere with a [public link](#checkpoints).
-3. In the copy, keep the imports, the tokenizer, your hyperparameters, your model's code, and the "Live demo" section. Delete everything else, including the training.
-4. Uncomment the last line of the demo.
-5. Click **Share**, change "Restricted" to "Anyone with the link", and copy the link.
-6. Open the link in a private browser window to make sure that it opens. Then run the whole copy in a fresh session. It should be ready to use in less than 2 minutes.
-7. Post your link on Discord on the day of the session, before 12:15.
+Training takes too long to do in class, so the "Live demo" section loads a model that you've already trained.
+
+**Before you turn in your notebook, upload your model:**
+
+1. Once your model is trained, run the cell at the end of Part 2 that saves it to a file called `demo.pt`.
+2. In Colab, click the folder icon on the left side of the page. Find `demo.pt`, click the three dots next to it, and choose **Download**.
+3. Go to [drive.google.com](https://drive.google.com), choose **New > File upload**, and pick the file you just downloaded.
+4. In Google Drive, right-click `demo.pt` and choose **Share > Share**. Under **General access**, change "Restricted" to "Anyone with the link". (If you only see the name of your school or organization there, upload the file to a personal Google account instead.)
+5. Click **Copy link**. You'll get something like `https://drive.google.com/file/d/1AbCdEfGhIjKlMnOp/view?usp=sharing`. The ID is the part between `/d/` and `/view`. Here, that's `1AbCdEfGhIjKlMnOp`.
+6. In the "Live demo" section of your notebook, paste the ID between the quotation marks: `DEMO_FILE_ID = "1AbCdEfGhIjKlMnOp"`.
+
+If you train your model again later, you'll need to do this again with the new file.
+
+**Then share your notebook:**
+
+1. Open your copy of the notebook in Colab (the one in your Google Drive). Click **Share**, change "Restricted" to "Anyone with the link", and copy the link.
+2. Test it the way your classmates will use it. Open the link in a private browser window, and sign in to Colab. Then run only the imports, the tokenizer, your hyperparameters, your model's code, and the "Live demo" section (but not the training). It should be ready to use in less than 2 minutes.
+3. Post your link on Discord on the day of the session, before 12:15, and tell everybody which sections to run.
 
 If your notebook is late, or if you can't make it to the session, you'll present to me during an office hour within 1 week of the X-hour. The [syllabus](https://context-lab.com/llm-course/syllabus/) has the details.
 
